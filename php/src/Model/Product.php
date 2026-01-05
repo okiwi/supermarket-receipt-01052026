@@ -25,13 +25,13 @@ class Product implements Hashable
     }
 
     /**
-     * @param Product $obj
+     * @param Product $product
      */
-    public function equals($obj): bool
+    public function equals($product): bool
     {
-        return $obj instanceof self &&
-            $this->getName() === $obj->getName() &&
-            $this->getUnit() === $obj->getUnit();
+        return $product instanceof self &&
+            $this->getName() === $product->getName() &&
+            $this->getUnit() === $product->getUnit();
     }
 
     public function hash(): string

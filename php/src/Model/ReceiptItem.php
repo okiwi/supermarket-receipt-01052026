@@ -9,8 +9,7 @@ class ReceiptItem
     public function __construct(
         private Product $product,
         private float $quantity,
-        private float $price,
-        private float $totalPrice
+        private float $price
     ) {
     }
 
@@ -31,6 +30,6 @@ class ReceiptItem
 
     public function getTotalPrice(): float
     {
-        return $this->totalPrice;
+        return $this->quantity * $this->price;
     }
 }

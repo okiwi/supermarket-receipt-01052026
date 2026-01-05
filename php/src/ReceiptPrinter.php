@@ -36,13 +36,13 @@ class ReceiptPrinter
 
     protected function presentReceiptItem(ReceiptItem $item): string
     {
-        $price = self::presentPrice($item->getTotalPrice());
+        $price = $this->presentPrice($item->getTotalPrice());
         $name = $item->getProduct()->getName();
 
         $line = $this->formatLineWithWhitespace($name, $price) . "\n";
 
         if ($item->getQuantity() !== 1.0) {
-            $line .= '  ' . self::presentPrice($item->getPrice()) . ' * ' . self::presentQuantity($item) . "\n";
+            $line .= '  ' . $this->presentPrice($item->getPrice()) . ' * ' . $this->presentQuantity($item) . "\n";
         }
         return $line;
     }
@@ -50,7 +50,7 @@ class ReceiptPrinter
     protected function presentDiscount(Discount $discount): string
     {
         $name = "{$discount->getDescription()}({$discount->getProduct()->getName()})";
-        $value = self::presentPrice($discount->getDiscountAmount());
+        $value = $this->presentPrice($discount->getDiscountAmount());
 
         return $this->formatLineWithWhitespace($name, $value) . "\n";
     }
@@ -58,7 +58,7 @@ class ReceiptPrinter
     protected function presentTotal(Receipt $receipt): string
     {
         $name = 'Total: ';
-        $value = self::presentPrice($receipt->getTotalPrice());
+        $value = $this->presentPrice($receipt->getTotalPrice());
         return $this->formatLineWithWhitespace($name, $value);
     }
 
@@ -68,12 +68,12 @@ class ReceiptPrinter
         return $name . str_repeat(' ', $whitespaceSize) . $value;
     }
 
-    protected static function presentPrice(float $price): string
+    protected function presentPrice(float $price): string
     {
         return sprintf('%.2F', $price);
     }
 
-    private static function presentQuantity(ReceiptItem $item): string
+    private function presentQuantity(ReceiptItem $item): string
     {
         return $item->getProduct()->getUnit()->equals(ProductUnit::EACH()) ?
             sprintf('%x', $item->getQuantity()) :

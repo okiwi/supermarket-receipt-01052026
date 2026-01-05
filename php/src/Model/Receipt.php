@@ -28,9 +28,9 @@ class Receipt
         return $total;
     }
 
-    public function addProduct(Product $product, float $quantity, float $price, float $totalPrice): void
+    public function addProduct(Product $product, float $quantity, float $price): void
     {
-        $this->items[] = new ReceiptItem($product, $quantity, $price, $totalPrice);
+        $this->items[] = new ReceiptItem($product, $quantity, $price);
     }
 
     /**
